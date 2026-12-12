@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       indexLabel: '02 / 04',
-      video: './assets/Ferrari.mp4',
+      video: './assets/Audi.mp4',
       poster: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=85',
       lines: ['GLOBAL ACQUISITION', 'DIRECT GCC & EUROPEAN ALLOCATIONS', 'TAILORED SPECIFICATIONS'],
       bio: 'Every vehicle entering our Sétif floor is sourced directly through verified international channels. From factory-new zero-kilometer builds to rare collector trims, our acquisition specialists match exact client specifications—paint, interior package, and mechanical configuration—before shipment.',
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       indexLabel: '03 / 04',
-      video: './assets/Mercedes-Benz.mp4',
+      video: './assets/Ferrari.mp4',
       poster: 'https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=1600&q=85',
       lines: ['INSPECTION & HANDOVER', 'CUSTOMS CLEARANCE & REGISTRATION', 'NATIONWIDE DELIVERY'],
       bio: 'We handle every technical and administrative stage with complete transparency. Multi-point diagnostic verification, customs clearance, and Algerian registration dossiers are managed in-house, culminating in private showroom handover or enclosed transport anywhere across the 58 wilayas.',
