@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAHD AUTO® — Luxury Automotive Showroom | Sétif, Algeria</title>
+
+  <!-- Google Fonts: Inter (Neo-Grotesque Swiss Aesthetic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-Bleed Outer Atmospheric Automotive Video Backdrop (Blurred + Parallax) -->
+  <div class="outer-backdrop" aria-hidden="true">
+    <div class="media-stack outer-media" id="outerMedia">
+      <video
+        class="video-layer is-visible"
+        id="outerVideoA"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+      <video
+        class="video-layer"
+        id="outerVideoB"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+    </div>
+    <div class="atmospheric-vignette"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Viewport Corner Registration Reticles (Outside .stage) -->
+  <div class="viewport-reticle top-left" aria-hidden="true"></div>
+  <div class="viewport-reticle top-right" aria-hidden="true"></div>
+  <div class="viewport-reticle bottom-left" aria-hidden="true"></div>
+  <div class="viewport-reticle bottom-right" aria-hidden="true"></div>
+
+  <!-- Full-Width Top Screen Navigation Bar -->
+  <header class="top-nav">
+    <button class="nav-link" data-panel="about" aria-expanded="false">SHOWROOM</button>
+    <button class="nav-link" data-panel="works" aria-expanded="false">INVENTORY</button>
+    <button class="nav-link" data-panel="contact" aria-expanded="false">INQUIRIES</button>
+  </header>
+
+  <!-- Sub-Nav Ambient Showroom Telemetry (Outside .stage) -->
+  <div class="ambient-telemetry" aria-hidden="true">
+    <span class="telemetry-item">
+      <span class="status-dot"></span>
+      SHOWROOM FLOOR — SÉTIF, DZ
+    </span>
+    <span class="telemetry-item" id="setifClock">10:00:00 CET</span>
+  </div>
+
+  <!-- Outside-.stage Viewport Bottom Ambient Anchors -->
+  <div class="ambient-coords" aria-hidden="true">
+    <span>36.1911° N, 5.4137° E</span>
+    <span>RN 28 — AÏN SFIHA, SÉTIF</span>
+  </div>
+
+  <button class="ambient-motion-btn" id="motionToggleBtn" type="button" aria-pressed="false">
+    MOTION: ACTIVE
+  </button>
+
+  <div class="ambient-scroll-hint" id="ambientScrollHint" aria-hidden="true">
+    <span>SCROLL TO EXPLORE</span>
+    <span class="hint-line"></span>
+  </div>
+
+  <!-- Fixed Presentation Stage -->
+  <main class="stage" id="fixedStage">
+    <section class="portfolio-card" aria-label="Fahd Auto Sétif Showroom">
+      <!-- Card Top GSAP Marquee (Dual-Layer Crossfade) -->
+      <div class="card-marquee" aria-label="Showroom Ticker">
+        <div class="marquee-layer is-visible" id="marqueeLayerA">
+          <div class="marquee-track">
+            <div class="marquee-content">
+              <span>FAHD AUTO®</span>
+              <span class="marquee-sep">◆</span>
+              <span>LUXURY &amp; PRESTIGE IMPORTS</span>
+              <span class="marquee-sep">◆</span>
+              <span>RN 28 — AÏN SFIHA, SÉTIF</span>
+              <span class="marquee-sep">◆</span>
+              <span>BESPOKE SOURCING &amp; DELIVERY</span>
+              <span class="marquee-sep">◆</span>
+              <span>0 KM &amp; COLLECTOR ALLOCATIONS</span>
+              <span class="marquee-sep">◆</span>
+              <span>ALGERIA — 58 WILAYAS</span>
+              <span class="marquee-sep">◆</span>
+            </div>
+            <div class="marquee-content" aria-hidden="true">
+              <span>FAHD AUTO®</span>
+              <span class="marquee-sep">◆</span>
+              <span>LUXURY &amp; PRESTIGE IMPORTS</span>
+              <span class="marquee-sep">◆</span>
+              <span>RN 28 — AÏN SFIHA, SÉTIF</span>
+              <span class="marquee-sep">◆</span>
+              <span>BESPOKE SOURCING &amp; DELIVERY</span>
+              <span class="marquee-sep">◆</span>
+              <span>0 KM &amp; COLLECTOR ALLOCATIONS</span>
+              <span class="marquee-sep">◆</span>
+              <span>ALGERIA — 58 WILAYAS</span>
+              <span class="marquee-sep">◆</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="marquee-layer" id="marqueeLayerB" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="marquee-content"></div>
+            <div class="marquee-content" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Hero Viewport (Dual-Layer Video Crossfade) -->
+      <div class="hero-visual">
+        <div class="media-stack inner-media" id="innerMedia">
+          <video
+            class="video-layer is-visible"
+            id="innerVideoA"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          ></video>
+          <video
+            class="video-layer"
+            id="innerVideoB"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          ></video>
+        </div>
+        <div class="hero-gradient-scrim"></div>
+
+        <!-- Staggered Role / Chapter Typography -->
+        <div class="disciplines" role="list">
+          <div class="discipline-row row-1" role="listitem">
+            <span class="discipline-text" id="line1">PRESTIGE AUTOMOBILES</span>
+          </div>
+          <div class="discipline-row row-2" role="listitem">
+            <span class="discipline-text" id="line2">BESPOKE IMPORT &amp; SOURCING</span>
+          </div>
+          <div class="discipline-row row-3" role="listitem">
+            <span class="discipline-text" id="line3">SÉTIF — ALGERIA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solid Pitch-Black Editorial & Wordmark Footer -->
+      <footer class="card-footer">
+        <p class="bio-copy" id="bioCopy">
+          Positioned on RN 28 in Aïn Sfiha, Sétif, Fahd Auto curates Algeria’s finest selection of luxury SUVs, high-performance flagships, and zero-kilometer international imports. Combining direct global sourcing with rigorous vehicle inspection and transparent documentation, the showroom delivers a private, collector-grade acquisition experience across all 58 wilayas.
+        </p>
+
+        <!-- Center Diamond Divider -->
+        <div class="diamond-divider" aria-hidden="true">
+          <span class="diamond"></span>
+        </div>
+
+        <!-- Monumental Wordmark -->
+        <h1 class="wordmark" id="cardWordmark">
+          FAHD AUTO<span class="reg-mark">®</span>
+        </h1>
+      </footer>
+
+      <!-- Interactive Slide-Over Drawers for SHOWROOM / INVENTORY / INQUIRIES -->
+      <div class="drawer-overlay" id="drawerOverlay" hidden>
+        <div class="drawer-header">
+          <span class="drawer-tag" id="drawerTag">SHOWROOM // 01</span>
+          <button class="drawer-close" id="drawerClose" aria-label="Close panel">CLOSE [ESC]</button>
+        </div>
+
+        <!-- SHOWROOM (ABOUT) PANEL -->
+        <div class="drawer-body" id="panel-about" hidden>
+          <div class="drawer-grid">
+            <div>
+              <h2 class="drawer-title">SHOWROOM &amp; MANDATE</h2>
+              <p class="drawer-lead">
+                Premier luxury dealership and international import house in Sétif, specializing in factory-new prestige vehicles, limited-edition trims, and private client commissions.
+              </p>
+            </div>
+            <div class="drawer-meta-list">
+              <div class="meta-block">
+                <span class="meta-label">SERVICES</span>
+                <ul>
+                  <li>0 KM Luxury &amp; Performance Sales</li>
+                  <li>Custom International Vehicle Sourcing (GCC / EU)</li>
+                  <li>Customs Clearance &amp; Registration Assistance</li>
+                  <li>Trade-In Valuation &amp; Enclosed Delivery</li>
+                </ul>
+              </div>
+              <div class="meta-block">
+                <span class="meta-label">MARQUES</span>
+                <ul>
+                  <li>Mercedes-AMG — Porsche — Land Rover</li>
+                  <li>Nissan Patrol Nismo — Lexus — Audi RS</li>
+                  <li>BMW M — Bentley — Executive Flagships</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INVENTORY (WORKS) PANEL -->
+        <div class="drawer-body" id="panel-works" hidden>
+          <div class="drawer-header-sub">
+            <h2 class="drawer-title">CURRENT ALLOCATIONS (2025—2026)</h2>
+            <span class="meta-label">SÉTIF SHOWROOM FLOOR / ON ORDER</span>
+          </div>
+          <ul class="works-list">
+            <li class="work-item" tabindex="0">
+              <span class="work-num">01</span>
+              <span class="work-name">NISSAN PATROL NISMO — 3.5L V6 TWIN-TURBO</span>
+              <span class="work-scope">0 KM / 495 HP / GCC SPEC</span>
+              <span class="work-year">IN STOCK</span>
+            </li>
+            <li class="work-item" tabindex="0">
+              <span class="work-num">02</span>
+              <span class="work-name">MERCEDES-AMG G 63 — MANUFAKTUR EDITION</span>
+              <span class="work-scope">0 KM / NIGHT PACKAGE / V8 BITURBO</span>
+              <span class="work-year">IN STOCK</span>
+            </li>
+            <li class="work-item" tabindex="0">
+              <span class="work-num">03</span>
+              <span class="work-name">RANGE ROVER AUTOBIOGRAPHY P530</span>
+              <span class="work-scope">0 KM / LONG WHEELBASE / EXECUTIVE</span>
+              <span class="work-year">AVAILABLE</span>
+            </li>
+            <li class="work-item" tabindex="0">
+              <span class="work-num">04</span>
+              <span class="work-name">PORSCHE CAYENNE TURBO GT</span>
+              <span class="work-scope">CARBON PACKAGE / CERAMIC BRAKES</span>
+              <span class="work-year">ON ORDER</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- INQUIRIES (CONTACT) PANEL -->
+        <div class="drawer-body" id="panel-contact" hidden>
+          <div class="drawer-grid">
+            <div>
+              <h2 class="drawer-title">PRIVATE VIEWINGS &amp; ORDERS</h2>
+              <p class="drawer-lead">
+                Visit our showroom floor on Route Nationale 28 or reach our sales desk directly for pricing, vehicle dossiers, and custom import mandates.
+              </p>
+              <div class="contact-direct">
+                <a href="tel:+213550208888" class="email-cta">+213 0550 20 88 88</a>
+                <button class="copy-btn" id="copyEmailBtn" data-email="0550 20 88 88">COPY PHONE</button>
+                <button class="copy-btn copy-btn-outline" id="copyMailBtn" data-email="fahdauto19@gmail.com">COPY EMAIL</button>
+              </div>
+            </div>
+            <div class="drawer-meta-list">
+              <div class="meta-block">
+                <span class="meta-label">DIRECT CHANNELS</span>
+                <ul class="social-links">
+                  <li><a href="https://www.youtube.com/@fahdautosetif" target="_blank" rel="noopener">YOUTUBE (@FAHDAUTOSETIF) ↗</a></li>
+                  <li><a href="mailto:fahdauto19@gmail.com">FAHDAUTO19@GMAIL.COM ↗</a></li>
+                  <li><a href="https://wa.me/213550208888" target="_blank" rel="noopener">WHATSAPP DESK ↗</a></li>
+                </ul>
+              </div>
+              <div class="meta-block">
+                <span class="meta-label">SHOWROOM LOCATION</span>
+                <p class="base-info">RN 28, AÏN SFIHA — 19000 SÉTIF, ALGERIA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Scroll Chapter Rail on Right Edge (Outside Card) -->
+    <aside class="chapter-rail" aria-label="Scroll Chapters">
+      <span class="chapter-index" id="chapterIndex">01 / 04</span>
+      <div class="chapter-dots" role="tablist" aria-label="Jump to section">
+        <button class="chapter-dot is-active" data-target="0" aria-label="Chapter 1"></button>
+        <button class="chapter-dot" data-target="1" aria-label="Chapter 2"></button>
+        <button class="chapter-dot" data-target="2" aria-label="Chapter 3"></button>
+        <button class="chapter-dot" data-target="3" aria-label="Chapter 4"></button>
+      </div>
+      <div class="chapter-track">
+        <div class="chapter-fill" id="chapterFill"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Scroll Scrubbing Track -->
+  <div class="scroll-track" id="scrollTrack" aria-hidden="true">
+    <section class="scroll-segment" data-chapter="0"></section>
+    <section class="scroll-segment" data-chapter="1"></section>
+    <section class="scroll-segment" data-chapter="2"></section>
+    <section class="scroll-segment" data-chapter="3"></section>
+  </div>
+
+  <!-- GSAP 3 + ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
