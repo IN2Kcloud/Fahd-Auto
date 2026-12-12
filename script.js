@@ -1,3 +1,150 @@
+// Showroom Ignition Preloader Choreography
+  const preloader = document.getElementById('preloader');
+  const rpmArc = document.getElementById('rpmArc');
+  const loaderPercent = document.getElementById('loaderPercent');
+  const loaderRpm = document.getElementById('loaderRpm');
+  const loaderBarFill = document.getElementById('loaderBarFill');
+  const chk1 = document.getElementById('chk1');
+  const chk2 = document.getElementById('chk2');
+  const chk3 = document.getElementById('chk3');
+
+  document.body.classList.add('is-loading');
+
+  function runEntranceAnimation() {
+    document.body.classList.remove('is-loading');
+    if (!window.gsap) return;
+
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+    tl.from('.top-nav', {
+      y: -16,
+      opacity: 0,
+      duration: 0.55,
+    })
+      .from(
+        '.portfolio-card',
+        {
+          y: 24,
+          opacity: 0,
+          duration: 0.8,
+        },
+        '-=0.35'
+      )
+      .from(
+        '.discipline-text',
+        {
+          y: 18,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.09,
+        },
+        '-=0.45'
+      )
+      .from(
+        '.bio-copy, .diamond-divider',
+        {
+          y: 10,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.08,
+        },
+        '-=0.4'
+      )
+      .from(
+        '.wordmark',
+        {
+          y: 22,
+          opacity: 0,
+          duration: 0.7,
+        },
+        '-=0.45'
+      );
+  }
+
+  function startBootSequence() {
+    if (!preloader || !window.gsap) {
+      if (preloader) preloader.remove();
+      runEntranceAnimation();
+      return;
+    }
+
+    const totalLen = rpmArc ? rpmArc.getTotalLength() : 283;
+    if (rpmArc) {
+      gsap.set(rpmArc, { strokeDasharray: totalLen, strokeDashoffset: totalLen });
+    }
+
+    const prog = { val: 0 };
+
+    const bootTl = gsap.timeline({
+      onComplete: () => {
+        gsap.to(preloader, {
+          yPercent: -100,
+          duration: 0.75,
+          ease: 'power4.inOut',
+          onStart: () => {
+            runEntranceAnimation();
+          },
+          onComplete: () => {
+            preloader.remove();
+          },
+        });
+      },
+    });
+
+    bootTl.to(prog, {
+      val: 100,
+      duration: 3,
+      ease: 'power2.inOut',
+      onUpdate: () => {
+        const p = Math.round(prog.val);
+        if (loaderPercent) {
+          loaderPercent.textContent = `${String(p).padStart(2, '0')}`;
+        }
+        if (loaderBarFill) {
+          loaderBarFill.style.width = `${p}%`;
+        }
+        if (rpmArc) {
+          rpmArc.style.strokeDashoffset = totalLen - (totalLen * p) / 100;
+        }
+
+        const rpm = Math.round(800 + (p / 100) * 6000);
+        if (loaderRpm) {
+          const phase = p < 35 ? 'IGNITION' : p < 80 ? 'TELEMETRY' : 'FLOOR READY';
+          loaderRpm.textContent = `${String(rpm).padStart(4, '0')} RPM // ${phase}`;
+        }
+
+        if (p >= 30 && chk1 && !chk1.classList.contains('is-ready')) {
+          chk1.classList.add('is-ready');
+          chk1.querySelector('.check-state').textContent = 'OK';
+        }
+        if (p >= 65 && chk2 && !chk2.classList.contains('is-ready')) {
+          chk2.classList.add('is-ready');
+          chk2.querySelector('.check-state').textContent = 'OK';
+        }
+        if (p >= 92 && chk3 && !chk3.classList.contains('is-ready')) {
+          chk3.classList.add('is-ready');
+          chk3.querySelector('.check-state').textContent = 'OK';
+        }
+      },
+    });
+  }
+
+  // Wait briefly for initial video metadata or window load, capped so slow connections don't stall
+  const initialVideoReady = new Promise((resolve) => {
+    if (!innerVideoA || innerVideoA.readyState >= 2) {
+      resolve();
+      return;
+    }
+    const onReady = () => resolve();
+    innerVideoA.addEventListener('loadeddata', onReady, { once: true });
+    innerVideoA.addEventListener('error', onReady, { once: true });
+    setTimeout(onReady, 900);
+  });
+
+  initialVideoReady.then(() => {
+    startBootSequence();
+  });
+
 document.addEventListener('DOMContentLoaded', () => {
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);

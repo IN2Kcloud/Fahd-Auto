@@ -41,6 +41,154 @@ body {
   overflow-x: hidden;
 }
 
+
+/* ==========================================================================
+   EDITORIAL PRELOADER
+   ========================================================================== */
+/* ==========================================================================
+   SHOWROOM IGNITION PRELOADER
+   ========================================================================== */
+body.is-loading {
+  overflow: hidden;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--surface-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(18px, 4vw, 48px);
+  will-change: transform, opacity;
+}
+
+.preloader-inner {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: 10vh;
+}
+
+.preloader-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  /*border-bottom: 1px solid var(--border-subtle);*/
+  padding-bottom: 12px;
+}
+
+.preloader-brand {
+  color: var(--text-pure);
+  font-weight: 900;
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.preloader-reg {
+  font-size: 0.65em;
+  margin-left: 1px;
+  color: var(--text-dim);
+}
+
+.cluster-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.rpm-gauge {
+  overflow: visible;
+  display: none;
+}
+
+.cluster-readout {
+  position: relative;
+  margin-top: -46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.cluster-percent {
+  font-size: clamp(92px, 22vw, 260px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--text-pure);
+  font-variant-numeric: tabular-nums;
+}
+
+.cluster-rpm {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.preloader-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /*border-top: 1px solid var(--border-subtle);*/
+  padding-top: 14px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  transition: color 0.25s ease;
+}
+
+.check-row.is-ready {
+  color: var(--text-pure);
+}
+
+.check-state {
+  font-weight: 900;
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.check-row.is-ready .check-state {
+  background-color: var(--text-pure);
+  color: var(--surface-black);
+  border-color: var(--text-pure);
+}
+
+.preloader-bar {
+  width: 100%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.preloader-bar-fill {
+  width: 0%;
+  height: 100%;
+  background-color: var(--text-pure);
+}
+
 /* ==========================================================================
    OUTER ATMOSPHERIC VIDEO BACKDROP & AMBIENT CHROME
    ========================================================================== */
@@ -148,7 +296,7 @@ body {
 
 .ambient-telemetry {
   position: fixed;
-  top: calc(var(--top-nav-height) + 12px);
+  top: calc(var(--top-nav-height) + 30px);
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - clamp(64px, 10vw, 140px));
@@ -248,33 +396,69 @@ body {
    ========================================================================== */
 .top-nav {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+  top: 1%;
+  left: 5%;
+  width: 90%;
   height: var(--top-nav-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 clamp(18px, 4vw, 48px);
-  background-color: rgba(5, 5, 5, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 clamp(16px, 3vw, 36px);
+  background: linear-gradient(180deg, rgba(10, 12, 15, 0.96) 0%, rgba(5, 5, 5, 0.9) 100%);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   z-index: 50;
+}
+
+.nav-brand {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-pure);
+  display: inline-flex;
+  align-items: flex-start;
+  user-select: none;
+}
+
+.nav-brand-mark {
+  font-size: 0.7em;
+  margin-left: 1px;
+  color: var(--text-dim);
+}
+
+.nav-links {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: clamp(14px, 2.5vw, 32px);
 }
 
 .nav-link {
   background: none;
   border: none;
-  color: var(--text-pure);
+  color: var(--text-muted);
   font-family: var(--font-sans);
-  font-size: clamp(10px, 0.85vw, 12px);
+  font-size: clamp(10px, 0.85vw, 11.5px);
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  padding: 4px 2px;
+  padding: 0 2px;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   position: relative;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: color 0.22s ease, opacity 0.22s ease;
+}
+
+.nav-idx {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+  transition: color 0.22s ease;
 }
 
 .nav-link::after {
@@ -283,21 +467,27 @@ body {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 1.5px;
+  height: 2px;
   background-color: var(--text-pure);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--text-pure);
+}
+
+.nav-link:hover .nav-idx,
+.nav-link.is-active .nav-idx {
+  color: var(--text-pure);
+}
+
 .nav-link:hover::after,
 .nav-link.is-active::after {
   transform: scaleX(1);
   transform-origin: left;
-}
-
-.nav-link:hover {
-  opacity: 0.85;
 }
 
 /* ==========================================================================
@@ -801,16 +991,16 @@ body {
 @media (max-width: 1000px) {
   .viewport-reticle.top-left,
   .viewport-reticle.top-right {
-    top: calc(var(--top-nav-height) + 8px);
+    top: calc(var(--top-nav-height) + 20px);
   }
 
   .viewport-reticle.bottom-left,
   .viewport-reticle.bottom-right {
-    bottom: 36px;
+    bottom: 50px;
   }
 
   .ambient-telemetry {
-    top: calc(var(--top-nav-height) + 6px);
+    top: calc(var(--top-nav-height) + 30px);
     width: 80vw;
     font-size: 8px;
     letter-spacing: 0.06em;
@@ -924,6 +1114,28 @@ body {
 
   .hint-line {
     width: 14px;
+  }
+
+  .top-nav {
+    padding: 0 12px;
+  }
+
+  .nav-brand {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-link {
+    font-size: 9px;
+    gap: 4px;
+  }
+
+  .nav-idx {
+    display: none;
   }
 }
 
