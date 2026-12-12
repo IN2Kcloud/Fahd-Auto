@@ -65,10 +65,15 @@ body.is-loading {
 }
 
 .preloader-inner {
+  /*background-color: #55606b;*/
   width: 100%;
-  max-width: 1000px;
+  /*max-width: 1000px;*/
+  height: 100%;
+  padding: 10px;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   gap: 10vh;
 }
 
@@ -76,16 +81,18 @@ body.is-loading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-dim);
   /*border-bottom: 1px solid var(--border-subtle);*/
   padding-bottom: 12px;
+  width: 100%;
 }
 
 .preloader-brand {
+  font-size: 20px;
   color: var(--text-pure);
   font-weight: 900;
   display: inline-flex;
@@ -93,17 +100,17 @@ body.is-loading {
 }
 
 .preloader-reg {
-  font-size: 0.65em;
+  font-size: 1em;
   margin-left: 1px;
   color: var(--text-dim);
 }
 
 .cluster-center {
   position: relative;
+  width: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   padding-top: 6px;
 }
 
@@ -114,7 +121,6 @@ body.is-loading {
 
 .cluster-readout {
   position: relative;
-  margin-top: -46px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -123,7 +129,7 @@ body.is-loading {
 }
 
 .cluster-percent {
-  font-size: clamp(92px, 22vw, 260px);
+  font-size: clamp(70px, 12vw, 100px);
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 0.95;
@@ -152,6 +158,7 @@ body.is-loading {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -177,8 +184,10 @@ body.is-loading {
 }
 
 .preloader-bar {
+  position: fixed;
+  bottom: 2vh;
   margin-top: -8vh; /* 10vh - 8vh = 2vh gap before the bottom bar */
-  width: 100%;
+  width: 96vw;
   height: 2px;
   background-color: rgba(255, 255, 255, 0.12);
   overflow: hidden;
@@ -990,6 +999,9 @@ body.is-loading {
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1000px) {
+
+  .check-row, .cluster-rpm { font-size: 7px };
+
   .viewport-reticle.top-left,
   .viewport-reticle.top-right {
     top: calc(var(--top-nav-height) + 20px);

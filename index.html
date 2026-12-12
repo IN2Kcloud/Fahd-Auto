@@ -26,46 +26,25 @@
       </div>
 
       <div class="cluster-center">
-        <svg class="rpm-gauge" viewBox="0 0 220 120" width="220" height="120">
-          <path
-            class="rpm-track"
-            d="M 20 105 A 90 90 0 0 1 200 105"
-            fill="none"
-            stroke="rgba(255,255,255,0.14)"
-            stroke-width="2"
-          />
-          <path
-            class="rpm-arc"
-            id="rpmArc"
-            d="M 20 105 A 90 90 0 0 1 200 105"
-            fill="none"
-            stroke="#ffffff"
-            stroke-width="2.5"
-            stroke-linecap="square"
-          />
-        </svg>
-
         <div class="cluster-readout">
-          <span class="cluster-percent" id="loaderPercent">00</span>
           <span class="cluster-rpm" id="loaderRpm">0800 RPM // IGNITION</span>
+          <span class="cluster-percent" id="loaderPercent">00</span>
+        </div>
+        <div class="preloader-checks">
+          <div class="check-row" id="chk1">
+            <span>PROVENANCE &amp; INSPECTION</span>
+            <span class="check-state">CHK</span>
+          </div>
+          <div class="check-row" id="chk2">
+            <span>GCC / EU ALLOCATION FEED</span>
+            <span class="check-state">CHK</span>
+          </div>
+          <div class="check-row" id="chk3">
+            <span>SHOWROOM FLOOR — AÏN SFIHA</span>
+            <span class="check-state">CHK</span>
+          </div>
         </div>
       </div>
-
-      <div class="preloader-checks">
-        <div class="check-row" id="chk1">
-          <span>PROVENANCE &amp; INSPECTION</span>
-          <span class="check-state">CHK</span>
-        </div>
-        <div class="check-row" id="chk2">
-          <span>GCC / EU ALLOCATION FEED</span>
-          <span class="check-state">CHK</span>
-        </div>
-        <div class="check-row" id="chk3">
-          <span>SHOWROOM FLOOR — AÏN SFIHA</span>
-          <span class="check-state">CHK</span>
-        </div>
-      </div>
-
       <div class="preloader-bar">
         <div class="preloader-bar-fill" id="loaderBarFill"></div>
       </div>
