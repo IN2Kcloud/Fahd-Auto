@@ -150,6 +150,19 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.registerPlugin(ScrollTrigger);
   }
 
+// ========== VIDEO FORCE PLAY ========== //
+document.addEventListener("DOMContentLoaded", () => {
+  const videos = document.querySelectorAll("video");
+  videos.forEach(vid => {
+    vid.muted = true; // Desktop browsers almost require this for autoplay
+    vid.setAttribute('preload', 'metadata'); // Don't choke the network immediately
+    // Delay play by 500ms to let the Canvas/GSAP settle
+    setTimeout(() => {
+      vid.play().catch(err => console.log("Autoplay blocked", err));
+    }, 500);
+  });
+});
+  
   const navButtons = document.querySelectorAll('.nav-link');
   const drawerOverlay = document.getElementById('drawerOverlay');
   const drawerClose = document.getElementById('drawerClose');
